@@ -4,6 +4,15 @@ A Spring Batch ETL pipeline built with **Spring Boot 4.1** and **Java 17** that 
 
 ---
 
+## Verify a run
+
+```mermaid
+flowchart LR
+  CSV --> Processor --> H2 --> Statistics --> PDF
+```
+
+Start with [the sample input](src/main/resources/data/customers.csv). Run `mvn test` to exercise the processor and the import job, then `mvn spring-boot:run` from the repository root. Inspect `reports/customer-import-report.pdf` relative to the working directory. Compare the output with the accepted records, accounting for rows filtered during processing.
+
 ## Architecture Overview
 
 ```mermaid
